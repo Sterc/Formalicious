@@ -155,6 +155,10 @@ class Base extends Formalicious
                 return implode(',', $value);
             }
 
+            if (is_string($value) && strpos($value, 'data:image/') === 0) {
+                return '<img src="' . $value . '" alt="" style="max-width:400px;height:auto;" />';
+            }
+
             return $value;
         }, $values), rtrim($formit->config['placeholderPrefix'], '.'));
 

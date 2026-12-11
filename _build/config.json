@@ -53,6 +53,9 @@
                 "name": "formaliciousFieldSelectTpl",
                 "file": "fieldtypes/select.chunk.tpl"
             },{
+                "name": "formaliciousFieldSignatureTpl",
+                "file": "fieldtypes/signature.chunk.tpl"
+            },{
                 "name": "formaliciousFieldTextareaTpl",
                 "file": "fieldtypes/textarea.chunk.tpl"
             },{
