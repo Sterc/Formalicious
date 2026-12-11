@@ -155,8 +155,8 @@ class Base extends Formalicious
                 return implode(',', $value);
             }
 
-            if (is_string($value) && strpos($value, 'data:image/') === 0) {
-                return '<img src="' . $value . '" alt="" style="max-width:400px;height:auto;" />';
+            if (is_string($value) && preg_match('/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/', $value)) {
+                return '<img src="data:image/png;base64,' . htmlspecialchars(substr($value, 22), ENT_QUOTES, 'UTF-8') . '" alt="" style="max-width:400px;height:auto;" />';
             }
 
             return $value;
