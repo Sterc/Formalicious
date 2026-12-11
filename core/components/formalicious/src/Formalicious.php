@@ -47,7 +47,7 @@ class Formalicious
             'css_url'               => $assetsUrl . 'css/',
             'assets_url'            => $assetsUrl,
             'connector_url'         => $assetsUrl . 'connector.php',
-            'version'               => '3.0.0',
+            'version'               => '3.2.0',
             'branding_url'          => $this->modx->getOption('formalicious.branding_url'),
             'branding_url_help'     => $this->modx->getOption('formalicious.branding_url_help'),
             'save_forms'            => $this->modx->getOption('formalicious.saveforms'),

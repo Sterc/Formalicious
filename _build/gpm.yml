@@ -3,7 +3,7 @@ lowCaseName: formalicious
 description: The most powerful and easiest form builder for MODX.
 author: Sterc
 namespace: Sterc\Formalicious
-version: 3.1.1
+version: 3.2.0
 
 systemSettings:
   - key: branding_url
@@ -76,6 +76,8 @@ chunks:
     file: fieldtypes/selectitem.chunk.tpl
   - name: formaliciousFieldSelectTpl
     file: fieldtypes/select.chunk.tpl
+  - name: formaliciousFieldSignatureTpl
+    file: fieldtypes/signature.chunk.tpl
   - name: formaliciousFieldTextareaTpl
     file: fieldtypes/textarea.chunk.tpl
   - name: formaliciousFieldTextTpl
