@@ -1,3 +1,7 @@
+Version 3.2.0-pl
+- Add Signature field type: canvas drawing pad (mouse and touch) storing the signature as a base64 PNG
+- Render signature values as an image in notification emails
+
 Version 3.1.1-pl
 - Renamed usage of rank column to avoid conflict with reserved keywords in MySQL 8. This prevents SQL errors during table creation or queries in newer MySQL versions
 

@@ -44,6 +44,10 @@ $fieldtypes = [[
     'tpl'           => 'formaliciousFieldFileTpl',
     'fields'        => 'placeholder,required,description'
 ], [
+    'name'          => 'Signature',
+    'tpl'           => 'formaliciousFieldSignatureTpl',
+    'fields'        => 'required,description'
+], [
    'name'          => 'Heading',
    'tpl'           => 'formaliciousFieldHeadingTpl',
    'fields'        => 'description,property'
