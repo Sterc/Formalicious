@@ -138,32 +138,63 @@ class Base extends Formalicious
     {
         $formit =& $hook->formit;
         $values = $hook->getValues();
-
+    
         $storageKey = 'Formalicious_form_' . $formit->config['formaliciousFormId'];
-
+    
         if (isset($_SESSION[$storageKey])) {
             $values = array_merge($_SESSION[$storageKey], $values);
         }
-
-        $hook->setValues($values);
+    
+        /* In de sessie blijft de originele data-URI staan (nodig bij meerstapsformulieren). */
+        $_SESSION[$storageKey] = $values;
+    
+        /* Handtekeningen omzetten naar een tijdelijke bijlage voor de mail. */
+        $mailValues = $values;
+        foreach ($mailValues as $key => $value) {
+            if (!is_string($value) || !preg_match('/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/', $value)) {
+                continue;
+            }
+    
+            $data = base64_decode(substr($value, 22), true);
+            if ($data === false || @getimagesizefromstring($data) === false) {
+                $mailValues[$key] = '';
+                continue;
+            }
+    
+            $tmp = tempnam(sys_get_temp_dir(), 'sig');
+            file_put_contents($tmp, $data);
+            register_shutdown_function(function () use ($tmp) {
+                if (is_file($tmp)) {
+                    unlink($tmp);
+                }
+            });
+    
+            $mailValues[$key] = [
+                'name'      => 'handtekening.png',
+                'type'      => 'image/png',
+                'tmp_name'  => $tmp,
+                'error'     => UPLOAD_ERR_OK,
+                'size'      => strlen($data),
+                'signature' => true
+            ];
+        }
+    
+        $hook->setValues($mailValues);
         $this->modx->toPlaceholders(array_map(function ($value) {
             if (is_array($value)) {
+                if (!empty($value['signature'])) {
+                    return 'Zie bijlage (handtekening.png)';
+                }
                 if (isset($value['name'])) {
                     return $value['name'];
                 }
-
+    
                 return implode(',', $value);
             }
-
-            if (is_string($value) && preg_match('/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/', $value)) {
-                return '<img src="data:image/png;base64,' . htmlspecialchars(substr($value, 22), ENT_QUOTES, 'UTF-8') . '" alt="" style="max-width:400px;height:auto;" />';
-            }
-
+    
             return $value;
-        }, $values), rtrim($formit->config['placeholderPrefix'], '.'));
-
-        $_SESSION[$storageKey] = $values;
-
+        }, $mailValues), rtrim($formit->config['placeholderPrefix'], '.'));
+    
         return $values;
     }
 
